@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwN2JmZiIvPjx0ZXh0IHg9IjUwIiB5PSI2MCIgZm9udC1zaXplPSI0MCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5LitPC90ZXh0Pjwvc3ZnPg==">
 <meta name="theme-color" content="#007bff">
-<title>涓嫳鏂囧彞瀛愭彁鍙栨湕璇荤炕璇戝伐鍏?楂樻€ц兘鐗?</title>
+<title>中英文句子提取朗读翻译工具</title>
 <style>
   body {
     font-family: Arial, "Microsoft YaHei", sans-serif;
@@ -43,7 +43,6 @@
   }
 
   button:hover { background: #1d4ed8; }
-  button:disabled { background: #94a3b8; cursor: not-allowed; }
   button.secondary { background: #64748b; }
   button.secondary:hover { background: #475569; }
   button.green { background: #16a34a; }
@@ -161,18 +160,6 @@
     gap: 15px;
   }
 
-  .pagination {
-    margin-top: 20px;
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    align-items: center;
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  }
-
 @media (prefers-color-scheme: dark) {
   body { background: #0f172a; color: #f8fafc; }
   textarea { background: #0f172a; color: #f8fafc; border-color: #334155; }
@@ -183,11 +170,13 @@
   .api-box select, .api-box input { background: #0f172a; color: #f8fafc; border-color: #475569; }
   .action-group { background: #1e293b; border-color: #334155; }
   .action-group-title { color: #94a3b8; }
-  .pagination { background: #1e293b; }
   label { color: #cbd5e1; }
   #historyModal > div { background: #1e293b !important; color: #f8fafc; }
 }
 
+</style>
+
+<style>
 /* Toast Notification */
 #toast-container {
   position: fixed;
@@ -237,8 +226,20 @@
   .action-group { gap: 10px; }
 }
 
-  * { -webkit-tap-highlight-color: transparent; }
-  input, textarea, select { font-size: 16px; } /* 防止移动端输入框焦点自动缩放 */
+@media (prefers-color-scheme: dark) {
+  body { background: #0f172a; color: #f8fafc; }
+  textarea { background: #0f172a; color: #f8fafc; border-color: #334155; }
+  .sentence { background: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+  .sentence:hover { background: #334155; }
+  .translation { background: #1e293b; border-color: #475569; color: #cbd5e1; }
+  .api-box { background: #1e293b; border-color: #334155; }
+  .api-box select, .api-box input { background: #0f172a; color: #f8fafc; border-color: #475569; }
+  .action-group { background: #1e293b; border-color: #334155; }
+  .action-group-title { color: #94a3b8; }
+  label { color: #cbd5e1; }
+  #historyModal > div { background: #1e293b !important; color: #f8fafc; }
+}
+
 </style>
 
 <div id="toast-container"></div>
@@ -263,61 +264,78 @@ window.alert = function(msg) {
 </head>
 <body>
 
-<h2>涓嫳鏂囧彞瀛愭彁鍙?(楂樻€ц兘鍒嗛〉鐗?</h2>
+<h2>中英文句子提取 + 筛选 + 朗读 + 翻译工具</h2>
 
-<textarea id="inputText" placeholder="璇风矘璐翠竴娈垫枃瀛?.."></textarea>
+<textarea id="inputText" placeholder="请粘贴一段文字，例如：\nI think that software testing is important. 软件测试可以提高质量。This module supports OBC and DCDC testing."></textarea>
+
 
 <div class="action-group">
-  <div class="action-group-title">馃洜 鏍稿績鎿嶄綔</div>
-  <button onclick="extractSentences()">鉁傦笍 鎻愬彇鍙ュ瓙</button>
-  <button class="green" onclick="translateVisibleSentences()">馃寪 缈昏瘧褰撳墠椤?/button>
-  <button class="orange" onclick="copyVisibleText()">馃搵 澶嶅埗褰撳墠椤?/button>
-  <button class="secondary" onclick="clearAll()">馃棏 娓呯┖杈撳叆</button>
+  <div class="action-group-title">🛠 核心操作</div>
+  <button onclick="extractSentences()">✂️ 提取句子</button>
+  <button class="green" onclick="translateVisibleSentences()">🌐 翻译当前</button>
+  <button class="orange" onclick="copyVisibleText()">📋 复制显示</button>
+  <button class="secondary" onclick="clearAll()">🗑 清空输入</button>
 </div>
 
 <div class="action-group">
-  <div class="action-group-title">馃攳 鍙ュ瓙绛涢€?/div>
-  <button class="secondary" onclick="filterSentences('all')">鍏ㄩ儴</button>
-  <button class="secondary" onclick="filterSentences('en')">浠呰嫳鏂?/button>
-  <button class="secondary" onclick="filterSentences('zh')">浠呬腑鏂?/button>
-  <button class="secondary" onclick="filterSentences('mixed')">涓嫳娣峰悎</button>
+  <div class="action-group-title">🔍 句子筛选</div>
+  <button class="secondary" onclick="filterSentences('all')">全部</button>
+  <button class="secondary" onclick="filterSentences('en')">仅英文</button>
+  <button class="secondary" onclick="filterSentences('zh')">仅中文</button>
+  <button class="secondary" onclick="filterSentences('mixed')">中英混合</button>
 </div>
+
+<div class="action-group">
+  <div class="action-group-title">💾 本地记录库</div>
+  <button class="green" onclick="saveHistory()">📥 保存本段记录</button>
+  <button class="orange" onclick="viewHistory()">📂 查看历史记录</button>
+</div>
+
 
 <div class="toolbar">
-  <label><input type="checkbox" id="autoTranslate" /> 鎻愬彇鍚庤嚜鍔ㄧ炕璇?/label>
-  <label><input type="checkbox" id="showTranslation" checked onchange="renderCurrentFilter()" /> 鏄剧ず缈昏瘧</label>
+  <label><input type="checkbox" id="autoTranslate" /> 提取后自动翻译</label>
+  <label><input type="checkbox" id="showTranslation" checked onchange="renderCurrentFilter()" /> 显示翻译</label>
 </div>
 
 <div class="api-box">
-  <div style="font-weight: bold; color: #333; font-size: 15px;">閫夐」涓庤缃紙鏂板澶氬紩鎿庢敮鎸侊級</div>
+  <div style="font-weight: bold; color: #333; font-size: 15px;">选项与设置（新增多引擎支持）</div>
   
   <div class="api-row">
-    <label style="font-weight: bold;">缈昏瘧寮曟搸锛?/label>
+    <label style="font-weight: bold;">翻译引擎：</label>
     <select id="translatorSelect">
-      <option value="google">Google 缈昏瘧 (鎺ㄨ崘, 閫熷害蹇? 璐ㄩ噺楂?</option>
-      <option value="google2">Google 缈昏瘧澶囩敤 (绋冲畾闃插睆钄?</option>
-      <option value="popcat">Popcat 缈昏瘧 (鏋佺畝鍏嶈垂 API)</option>
-      <option value="mymemory">MyMemory (鍘熷厤璐规帴鍙?</option>
+      <option value="google">Google 翻译 (推荐, 速度快, 质量高)</option>
+      <option value="google2">Google 翻译备用 (稳定防屏蔽)</option>
+      <option value="popcat">Popcat 翻译 (极简免费 API)</option>
+      <option value="mymemory">MyMemory (原免费接口)</option>
     </select>
     
-    <label style="font-weight: bold; margin-left: 10px;">涓嫳娣峰悎缈昏瘧涓猴細</label>
+    <label style="font-weight: bold; margin-left: 10px;">中英混合翻译为：</label>
     <select id="mixedTargetLang">
-      <option value="zh-CN">涓枃</option>
-      <option value="en">鑻辨枃</option>
+      <option value="zh-CN">中文</option>
+      <option value="en">英文</option>
     </select>
   </div>
 
   <div class="api-row">
-    <label style="font-weight: bold;">涓枃鍙戦煶浜猴細</label>
+    <label style="font-weight: bold;">中文发音人：</label>
     <select id="voiceSelectZh">
-      <option value="">锛堜娇鐢ㄧ郴缁熼粯璁や腑鏂囪闊筹級</option>
+      <option value="">（使用系统默认中文语音）</option>
     </select>
     
-    <label style="font-weight: bold;">鑻辨枃鍙戦煶浜猴細</label>
+    <label style="font-weight: bold;">英文发音人：</label>
     <select id="voiceSelectEn">
-      <option value="">锛堜娇鐢ㄧ郴缁熼粯璁よ嫳鏂囪闊筹級</option>
+      <option value="">（使用系统默认英文语音）</option>
     </select>
   </div>
+  
+  <div class="hint">
+    如果发音人列表为空，请稍等或尝试朗读一次，浏览器会自动加载系统自带的语音引擎。<br/>
+    翻译说明：如因网络问题导致翻译失败，可点击每句旁边的“打开在线翻译”。
+  </div>
+</div>
+
+<div class="hint">
+  说明：按句子保留文本。点击英文/中文/中英混合句子可以朗读；英文句子默认翻译成中文，中文默认翻译成英文，混合句子可通过上方选项自定义。
 </div>
 
 <div id="summary" class="summary"></div>
@@ -329,36 +347,39 @@ let currentFilter = 'all';
 let translationCache = new Map();
 let availableVoices = [];
 
-// 鍒嗛〉閰嶇疆 (鏍稿績浼樺寲锛岄槻姝OM杩囧鍗℃鎵嬫満)
-let currentPage = 1;
-const pageSize = 50; // 姣忛〉鏄剧ず50鏉?
+// 语音加载逻辑
 function populateVoices() {
   availableVoices = window.speechSynthesis.getVoices();
   const zhSelect = document.getElementById("voiceSelectZh");
   const enSelect = document.getElementById("voiceSelectEn");
   
-  zhSelect.innerHTML = '<option value="">锛堜娇鐢ㄧ郴缁熼粯璁や腑鏂囪闊筹級</option>';
-  enSelect.innerHTML = '<option value="">锛堜娇鐢ㄧ郴缁熼粯璁よ嫳鏂囪闊筹級</option>';
+  // 保留默认选项，清空其他
+  zhSelect.innerHTML = '<option value="">（使用系统默认中文语音）</option>';
+  enSelect.innerHTML = '<option value="">（使用系统默认英文语音）</option>';
   
   availableVoices.forEach((voice, i) => {
+    // 中文语音
     if (voice.lang.toLowerCase().includes('zh')) {
       const opt = document.createElement('option');
       opt.value = i;
-      opt.textContent = `${voice.name} (${voice.lang})${voice.default ? ' [榛樿]' : ''}`;
+      opt.textContent = `${voice.name} (${voice.lang})${voice.default ? ' [默认]' : ''}`;
       zhSelect.appendChild(opt);
     }
+    // 英文语音
     if (voice.lang.toLowerCase().includes('en')) {
       const opt = document.createElement('option');
       opt.value = i;
-      opt.textContent = `${voice.name} (${voice.lang})${voice.default ? ' [榛樿]' : ''}`;
+      opt.textContent = `${voice.name} (${voice.lang})${voice.default ? ' [默认]' : ''}`;
       enSelect.appendChild(opt);
     }
   });
 }
 
+// 兼容不同浏览器的语音加载机制
 if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
   speechSynthesis.onvoiceschanged = populateVoices;
 }
+// 初始尝试加载
 setTimeout(populateVoices, 100);
 
 function extractSentences() {
@@ -367,7 +388,7 @@ function extractSentences() {
   if (!text) {
     allSentences = [];
     renderSentences([]);
-    document.getElementById("summary").innerText = "璇峰厛绮樿创鏂囨湰銆?;
+    document.getElementById("summary").innerText = "请先粘贴文本。";
     return;
   }
 
@@ -376,7 +397,8 @@ function extractSentences() {
     .replace(/[ \t]+/g, " ")
     .trim();
 
-  const sentenceRegex = /[^銆傦紒锛??\.锛?\n]+[銆傦紒锛??\.锛?]?/g;
+  // 按句子切分：支持中文句号、问号、感叹号；英文句号、问号、感叹号；分号；换行
+  const sentenceRegex = /[^。！？!?\.；;\n]+[。！？!?\.；;]?/g;
   const matches = normalized.match(sentenceRegex) || [];
 
   allSentences = matches
@@ -390,7 +412,6 @@ function extractSentences() {
       translationStatus: "idle"
     }));
 
-  currentPage = 1;
   filterSentences(currentFilter);
 
   if (document.getElementById("autoTranslate").checked) {
@@ -401,6 +422,7 @@ function extractSentences() {
 function detectSentenceType(sentence) {
   const hasEnglish = /[a-zA-Z]/.test(sentence);
   const hasChinese = /[\u4e00-\u9fa5]/.test(sentence);
+
   if (hasEnglish && hasChinese) return "mixed";
   if (hasEnglish) return "en";
   if (hasChinese) return "zh";
@@ -410,18 +432,17 @@ function detectSentenceType(sentence) {
 function getTargetLang(type) {
   if (type === "zh") return "en";
   if (type === "mixed") return document.getElementById("mixedTargetLang").value;
-  return "zh-CN"; 
+  return "zh-CN"; // en, other
 }
 
 function getSourceLang(type) {
   if (type === "zh") return "zh-CN";
   if (type === "en") return "en";
-  return "auto"; 
+  return "auto"; // mixed, other
 }
 
 function filterSentences(type) {
   currentFilter = type;
-  currentPage = 1;
   renderCurrentFilter();
 }
 
@@ -444,15 +465,9 @@ function renderSentences(list) {
   const zhCount = allSentences.filter(i => i.type === "zh").length;
   const mixedCount = allSentences.filter(i => i.type === "mixed").length;
 
-  const totalPages = Math.ceil(list.length / pageSize);
-  const startIdx = (currentPage - 1) * pageSize;
-  const endIdx = Math.min(startIdx + pageSize, list.length);
-  const pageList = list.slice(startIdx, endIdx);
+  summary.innerText = `共提取 ${allSentences.length} 个句子；英文 ${enCount} 个，中文 ${zhCount} 个，中英混合 ${mixedCount} 个；当前显示 ${list.length} 个。`;
 
-  summary.innerText = `鍏辨彁鍙?${allSentences.length} 涓彞瀛?(鑻辨枃 ${enCount}, 涓枃 ${zhCount}, 娣峰悎 ${mixedCount})锛涘綋鍓嶆樉绀虹 ${startIdx + 1} - ${endIdx} 涓€俙;
-
-  pageList.forEach((item, index) => {
-    const globalIndex = startIdx + index + 1;
+  list.forEach((item, index) => {
     const div = document.createElement("div");
     div.className = `sentence ${item.type}`;
 
@@ -465,18 +480,18 @@ function renderSentences(list) {
 
     const textSpan = document.createElement("span");
     textSpan.className = "sentence-text";
-    textSpan.innerText = `${globalIndex}. ${item.text}`;
-    textSpan.title = "鐐瑰嚮鏈楄";
+    textSpan.innerText = `${index + 1}. ${item.text}`;
+    textSpan.title = "点击朗读";
     textSpan.onclick = () => speak(item.text, item.type);
 
     const translateBtn = document.createElement("button");
     translateBtn.className = "small green";
-    translateBtn.innerText = "缈昏瘧";
+    translateBtn.innerText = "翻译";
     translateBtn.onclick = () => translateOneSentence(item.id);
 
     const openBtn = document.createElement("button");
     openBtn.className = "small secondary";
-    openBtn.innerText = "鎵撳紑鍦ㄧ嚎缈昏瘧";
+    openBtn.innerText = "打开在线翻译";
     openBtn.onclick = () => openOnlineTranslator(item.text, item.type);
 
     header.appendChild(tag);
@@ -491,61 +506,40 @@ function renderSentences(list) {
 
       if (item.translationStatus === "loading") {
         translationDiv.classList.add("loading");
-        translationDiv.innerText = "姝ｅ湪缈昏瘧...";
+        translationDiv.innerText = "正在翻译...";
       } else if (item.translationStatus === "error") {
         translationDiv.classList.add("error");
-        translationDiv.innerText = item.translation;
+        translationDiv.innerText = item.translation || "翻译失败，请检查网络，或点击“打开在线翻译”。";
       } else if (item.translation) {
-        translationDiv.innerText = "璇戞枃锛? + item.translation;
+        translationDiv.innerText = "译文：" + item.translation;
       } else {
-        translationDiv.innerText = "璇戞枃锛氭湭缈昏瘧";
+        translationDiv.innerText = "译文：未翻译";
       }
+
       div.appendChild(translationDiv);
     }
+
     output.appendChild(div);
   });
-
-  // 娣诲姞鍒嗛〉鎺т欢
-  if (totalPages > 1) {
-    const pageDiv = document.createElement("div");
-    pageDiv.className = "pagination";
-
-    const prevBtn = document.createElement("button");
-    prevBtn.className = "secondary";
-    prevBtn.innerText = "涓婁竴椤?;
-    prevBtn.disabled = currentPage === 1;
-    prevBtn.onclick = () => { currentPage--; renderSentences(list); window.scrollTo(0, 0); };
-
-    const nextBtn = document.createElement("button");
-    nextBtn.className = "secondary";
-    nextBtn.innerText = "涓嬩竴椤?;
-    nextBtn.disabled = currentPage === totalPages;
-    nextBtn.onclick = () => { currentPage++; renderSentences(list); window.scrollTo(0, 0); };
-
-    const pageInfo = document.createElement("span");
-    pageInfo.style.fontWeight = "bold";
-    pageInfo.innerText = `绗?${currentPage} / ${totalPages} 椤礰;
-
-    pageDiv.appendChild(prevBtn);
-    pageDiv.appendChild(pageInfo);
-    pageDiv.appendChild(nextBtn);
-    output.appendChild(pageDiv);
-  }
 }
 
 function getTypeName(type) {
-  if (type === "en") return "鑻辨枃";
-  if (type === "zh") return "涓枃";
-  if (type === "mixed") return "涓嫳娣峰悎";
-  return "鍏朵粬";
+  if (type === "en") return "英文";
+  if (type === "zh") return "中文";
+  if (type === "mixed") return "中英混合";
+  return "其他";
 }
 
 function speak(text, type) {
   window.speechSynthesis.cancel();
+
   const msg = new SpeechSynthesisUtterance(text);
+  
+  // 决定基础语言
   const isChinese = (type === "zh" || type === "mixed" || type === "other");
   msg.lang = isChinese ? "zh-CN" : "en-US";
   
+  // 应用用户选择的语音引擎
   const zhSelect = document.getElementById("voiceSelectZh");
   const enSelect = document.getElementById("voiceSelectEn");
   
@@ -556,17 +550,14 @@ function speak(text, type) {
   }
 
   msg.rate = 0.9;
+  msg.pitch = 1;
+
   window.speechSynthesis.speak(msg);
 }
 
 async function translateVisibleSentences() {
-  // 鍙炕璇戝綋鍓嶉〉
   const list = getCurrentList();
-  const startIdx = (currentPage - 1) * pageSize;
-  const endIdx = Math.min(startIdx + pageSize, list.length);
-  const pageList = list.slice(startIdx, endIdx);
-
-  for (const item of pageList) {
+  for (const item of list) {
     await translateItem(item);
   }
   renderCurrentFilter();
@@ -598,46 +589,68 @@ async function translateItem(item) {
 
   try {
     let translatedText = "";
+    
     if (engine === "google") {
+      // 使用 Google Translate 免费公开接口
       let sl = sourceLang === "auto" ? "auto" : (sourceLang.includes("zh") ? "zh-CN" : "en");
       let tl = targetLang.includes("zh") ? "zh-CN" : "en";
       const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(item.text)}`;
+      
       const response = await fetch(url);
       if (!response.ok) throw new Error("HTTP " + response.status);
+      
       const data = await response.json();
-      if (data && data[0]) translatedText = data[0].map(x => x[0]).join("");
+      if (data && data[0]) {
+        translatedText = data[0].map(x => x[0]).join("");
+      }
     } else if (engine === "google2") {
+      // Google 备用接口 (clients5)
       let sl = sourceLang === "auto" ? "auto" : (sourceLang.includes("zh") ? "zh-CN" : "en");
       let tl = targetLang.includes("zh") ? "zh-CN" : "en";
       const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${sl}&tl=${tl}&q=${encodeURIComponent(item.text)}`;
+      
       const response = await fetch(url);
       if (!response.ok) throw new Error("HTTP " + response.status);
+      
       const data = await response.json();
-      if (Array.isArray(data) && typeof data[0] === "string") translatedText = data[0];
+      if (Array.isArray(data) && typeof data[0] === "string") {
+        translatedText = data[0];
+      }
     } else if (engine === "popcat") {
+      // Popcat API
       let tl = targetLang.includes("zh") ? "zh-cn" : "en";
       const url = `https://api.popcat.xyz/translate?to=${tl}&text=${encodeURIComponent(item.text)}`;
+      
       const response = await fetch(url);
       if (!response.ok) throw new Error("HTTP " + response.status);
+      
       const data = await response.json();
-      if (data && data.translated) translatedText = data.translated;
+      if (data && data.translated) {
+        translatedText = data.translated;
+      }
     } else {
+      // 使用 MyMemory 接口
       let langpair = `${sourceLang}|${targetLang}`;
-      if (sourceLang === "auto") langpair = targetLang === "zh-CN" ? "en|zh-CN" : "zh-CN|en";
+      if (sourceLang === "auto") {
+        langpair = targetLang === "zh-CN" ? "en|zh-CN" : "zh-CN|en";
+      }
       const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(item.text)}&langpair=${encodeURIComponent(langpair)}`;
+      
       const response = await fetch(url);
       if (!response.ok) throw new Error("HTTP " + response.status);
+      
       const data = await response.json();
       translatedText = data && data.responseData && data.responseData.translatedText ? data.responseData.translatedText : "";
     }
 
-    if (!translatedText) throw new Error("鎺ュ彛鏈繑鍥炴湁鏁堣瘧鏂?);
+    if (!translatedText) throw new Error("接口未返回有效译文");
+
     item.translation = decodeHtml(translatedText);
     item.translationStatus = "done";
     translationCache.set(cacheKey, item.translation);
   } catch (err) {
     item.translationStatus = "error";
-    item.translation = "缈昏瘧澶辫触锛? + err.message;
+    item.translation = "翻译失败：" + err.message + "。可点击“打开在线翻译”。";
   }
 }
 
@@ -657,24 +670,21 @@ function openOnlineTranslator(text, type) {
 
 async function copyVisibleText() {
   const list = getCurrentList();
-  const startIdx = (currentPage - 1) * pageSize;
-  const endIdx = Math.min(startIdx + pageSize, list.length);
-  const pageList = list.slice(startIdx, endIdx);
   const showTranslation = document.getElementById("showTranslation").checked;
 
-  const text = pageList.map((item, idx) => {
-    let line = `${startIdx + idx + 1}. ${item.text}`;
+  const text = list.map((item, idx) => {
+    let line = `${idx + 1}. ${item.text}`;
     if (showTranslation && item.translation) {
-      line += `\n璇戞枃锛?{item.translation}`;
+      line += `\n译文：${item.translation}`;
     }
     return line;
   }).join("\n\n");
 
   try {
     await navigator.clipboard.writeText(text);
-    alert("宸插鍒跺綋鍓嶉〉鏄剧ず鍐呭銆?);
+    alert("已复制当前显示内容。");
   } catch (e) {
-    alert("澶嶅埗澶辫触锛岃鎵嬪姩閫夋嫨澶嶅埗銆? + e.message);
+    alert("复制失败，请手动选择复制。" + e.message);
   }
 }
 
@@ -683,106 +693,40 @@ function clearAll() {
   allSentences = [];
   translationCache.clear();
   renderSentences([]);
-  document.getElementById("summary").innerText = "宸叉竻绌恒€?;
+  document.getElementById("summary").innerText = "已清空。";
 }
 </script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js');
+  });
+}
+</script>
+
+<div id="historyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:#fff; padding:20px; border-radius:8px; width:80%; max-width:600px; max-height:80%; overflow-y:auto;">
+    <h3>本地保存记录</h3>
+    <div id="historyList"></div>
+    <button onclick="document.getElementById('historyModal').style.display='none'" style="margin-top:10px; padding:8px 14px; border:none; border-radius:6px; background:#64748b; color:white; cursor:pointer;">关闭</button>
+  </div>
+</div>
 
 
 <a id="home-fab" href="index.html" style="position: fixed; bottom: 40px; right: 20px; background: #2563eb; color: white; padding: 12px 18px; border-radius: 50px; text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.25); z-index: 99999; font-weight: bold; display: flex; align-items: center; gap: 6px; font-size: 15px; user-select: none;">🏠 返回首页</a>
-
-<!-- Dictionary & Dark Mode Global Script -->
-<div id="dict-popup">
-    <div class="word" id="dict-word"></div>
-    <div class="phonetic" id="dict-phonetic"></div>
-    <div class="meaning" id="dict-meaning">正在查询...</div>
-    <button class="green small" style="margin-top:10px; width:100%; padding:8px;" onclick="saveToVocab()">+ 加入生词本</button>
-</div>
+<button onclick="toggleDarkMode()" style="position:fixed; top:20px; right:20px; border-radius:50px; background:var(--card); color:var(--text); border:1px solid var(--line); padding:8px 12px; font-size:14px; box-shadow:0 2px 5px rgba(0,0,0,0.1); z-index:999;"><span id="dm-icon">🌙</span></button>
 <script>
-function applyDarkMode() { if(localStorage.getItem('dark-mode') === 'true') document.body.classList.add('dark-theme'); else document.body.classList.remove('dark-theme'); }
-applyDarkMode();
-
-let currentDictWord = '';
-let currentDictData = null;
-document.addEventListener('selectionchange', () => {
-    setTimeout(() => {
-        const sel = window.getSelection();
-        const text = sel.toString().trim();
-        const popup = document.getElementById('dict-popup');
-        if(text && /^[A-Za-z]+$/.test(text) && text.length <= 20) {
-            const rect = sel.getRangeAt(0).getBoundingClientRect();
-            popup.style.display = 'block';
-            popup.style.left = Math.max(10, rect.left + window.scrollX) + 'px';
-            popup.style.top = (rect.bottom + window.scrollY + 10) + 'px';
-            
-            if(currentDictWord !== text.toLowerCase()) {
-                currentDictWord = text.toLowerCase();
-                document.getElementById('dict-word').innerText = currentDictWord;
-                document.getElementById('dict-phonetic').innerText = '';
-                document.getElementById('dict-meaning').innerText = '正在查询...';
-                
-                fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + currentDictWord)
-                .then(r => r.json()).then(data => {
-                    if(data && data[0]) {
-                        currentDictData = data[0];
-                        document.getElementById('dict-phonetic').innerText = data[0].phonetic || '';
-                        let meanings = data[0].meanings.map(m => m.definitions[0].definition).slice(0,2).join('；');
-                        document.getElementById('dict-meaning').innerText = meanings;
-                    } else {
-                        document.getElementById('dict-meaning').innerText = '未找到释义';
-                    }
-                }).catch(() => { document.getElementById('dict-meaning').innerText = '网络异常'; });
-            }
-        }
-    }, 150);
-});
-document.addEventListener('mousedown', (e) => {
-    const popup = document.getElementById('dict-popup');
-    if(popup.style.display === 'block' && !popup.contains(e.target)) {
-        popup.style.display = 'none';
-    }
-});
-function saveToVocab() {
-    let vocab = JSON.parse(localStorage.getItem('english8-vocab') || '[]');
-    if(!vocab.find(v => v.word === currentDictWord)) {
-        vocab.push({
-            word: currentDictWord,
-            phonetic: document.getElementById('dict-phonetic').innerText,
-            meaning: document.getElementById('dict-meaning').innerText,
-            time: new Date().getTime()
-        });
-        localStorage.setItem('english8-vocab', JSON.stringify(vocab));
-        alert('已加入生词本');
-    } else {
-        alert('该单词已在生词本中');
-    }
-    document.getElementById('dict-popup').style.display = 'none';
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    var isDark = document.body.classList.contains('dark-mode');
+    document.getElementById('dm-icon').innerText = isDark ? '☀️' : '🌙';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+if(localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    document.getElementById('dm-icon').innerText = '☀️';
 }
 </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-    <script>
-    function sendToPractice() {
-        const list = getCurrentList();
-        if(list.length === 0) { alert('没有内容可发送，请先提取句子'); return; }
-        const text = list.map(item => item.text + ' | ' + (item.translation || '')).join('\n');
-        localStorage.setItem('english8-transfer', text);
-        window.location.href = '2.html';
-    }
-    async function doOCR(input) {
-        if(!input.files || !input.files[0]) return;
-        alert('正在识别图片文字，这可能需要十几秒钟，请稍候...');
-        try {
-            const worker = await Tesseract.createWorker('eng');
-            const ret = await worker.recognize(input.files[0]);
-            document.getElementById('inputText').value += (document.getElementById('inputText').value ? '\n' : '') + ret.data.text;
-            await worker.terminate();
-            alert('文字识别完成！');
-            extractSentences();
-        } catch(e) {
-            alert('识别失败: ' + e.message);
-        }
-        input.value = '';
-    }
-    </script>
-    </body>
+</body>
 </html>

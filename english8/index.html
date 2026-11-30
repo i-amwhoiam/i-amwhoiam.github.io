@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -6,7 +6,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwN2JmZiIvPjx0ZXh0IHg9IjUwIiB5PSI2MCIgZm9udC1zaXplPSI0MCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5LitPC90ZXh0Pjwvc3ZnPg==">
     <meta name="theme-color" content="#007bff">
-    <title>涓嫳鏂囧涔犲伐鍏风</title>
+    <title>中英文学习工具箱</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -85,53 +85,26 @@
             padding: 5px;
             margin-top: 10px;
         }
-    
-  * { -webkit-tap-highlight-color: transparent; }
-  input, textarea, select { font-size: 16px; } /* 防止移动端输入框焦点自动缩放 */
-</style>
+    </style>
 </head>
 <body>
-
-<button onclick="toggleDarkMode()" style="position:fixed; top:20px; right:20px; border-radius:50px; background:var(--card); color:var(--text); border:1px solid var(--line); padding:8px 12px; font-size:14px; box-shadow:0 2px 5px rgba(0,0,0,0.1); z-index:999;"><span id="dm-icon">🌙</span></button>
-<script>
-function applyDarkMode() {
-    if(localStorage.getItem('dark-mode') === 'true') {
-        document.body.classList.add('dark-theme');
-        if(document.getElementById('dm-icon')) document.getElementById('dm-icon').innerText = '☀️';
-    } else {
-        document.body.classList.remove('dark-theme');
-        if(document.getElementById('dm-icon')) document.getElementById('dm-icon').innerText = '🌙';
-    }
-}
-function toggleDarkMode() {
-    localStorage.setItem('dark-mode', localStorage.getItem('dark-mode') === 'true' ? 'false' : 'true');
-    applyDarkMode();
-}
-applyDarkMode();
-</script>
-
-    <h1>鑻辫瀛︿範宸ュ叿绠?/h1>
-    <div class="subtitle">璇烽€夋嫨鎮ㄨ浣跨敤鐨勫姛鑳芥ā鍧?/div>
+    <h1>英语学习工具箱</h1>
+    <div class="subtitle">请选择您要使用的功能模块</div>
     
     <div class="container">
         <a href="1.html" class="card">
-            <div class="card-title">馃摉 鍙ュ瓙鎻愬彇涓庣炕璇戝姪鎵?/div>
-            <div class="card-desc">鏀寔涓€閿彁鍙栬嫳鏂?涓枃鍙ュ瓙銆佸寮曟搸鍦ㄧ嚎缈昏瘧銆佹櫤鑳芥湕璇伙紝浠ュ強淇濆瓨缈昏瘧鍘嗗彶璁板綍鍒版湰鍦般€?/div>
+            <div class="card-title">📖 句子提取与翻译助手</div>
+            <div class="card-desc">支持一键提取英文/中文句子、多引擎在线翻译、智能朗读，以及保存翻译历史记录到本地。</div>
         </a>
         
         <a href="2.html" class="card tool2">
-            <div class="card-title">馃帗 榛樺啓缁冧範涓庨敊棰樻湰</div>
-            <div class="card-desc">瀵煎叆棰樺簱杩涜鐪嬩腑鍐欒嫳銆佸惉闊冲啓鑻辩瓑澶氱榛樺啓缁冧範锛屾櫤鑳藉綊绾抽敊棰橈紝鏀寔鏈湴棰樺簱涓庝簯绔悓姝ャ€?/div>
-        </a>
-
-        <a href="3.html" class="card" style="border-left-color: #f59e0b;">
-            <div class="card-title">📓 我的生词本</div>
-            <div class="card-desc">随时随地点按查词，长久保存生词记录，支持发音与复习。</div>
+            <div class="card-title">🎓 默写练习与错题本</div>
+            <div class="card-desc">导入题库进行看中写英、听音写英等多种默写练习，智能归纳错题，支持本地题库与云端同步。</div>
         </a>
     </div>
 
     <div class="footer">
-        <button class="clear-cache-btn" onclick="clearAppCache()">妫€鏌ユ洿鏂?/ 淇椤甸潰缂撳瓨寮傚父</button>
+        <button class="clear-cache-btn" onclick="clearAppCache()">检查更新 / 修复页面缓存异常</button>
     </div>
 
     <script>
@@ -146,7 +119,7 @@ applyDarkMode();
         }
 
         function clearAppCache() {
-            if (confirm("杩欏皢浼氭竻鐞嗛〉闈㈢紦瀛樺苟寮哄埗鍒锋柊鏈€鏂扮殑鐗堟湰锛堟偍鐨勬湰鍦板仛棰樿褰曞拰閿欓涓嶄細涓㈠け锛夈€傛槸鍚︾户缁紵")) {
+            if (confirm("这将会清理页面缓存并强制刷新最新的版本（您的本地做题记录和错题不会丢失）。是否继续？")) {
                 if ('caches' in window) {
                     caches.keys().then(function(cacheNames) {
                         cacheNames.forEach(function(cacheName) {
@@ -168,5 +141,18 @@ applyDarkMode();
             }
         }
     </script>
+<button onclick="toggleDarkMode()" style="position:fixed; top:20px; right:20px; border-radius:50px; background:var(--card); color:var(--text); border:1px solid var(--line); padding:8px 12px; font-size:14px; box-shadow:0 2px 5px rgba(0,0,0,0.1); z-index:999;"><span id="dm-icon">🌙</span></button>
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    var isDark = document.body.classList.contains('dark-mode');
+    document.getElementById('dm-icon').innerText = isDark ? '☀️' : '🌙';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+if(localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    document.getElementById('dm-icon').innerText = '☀️';
+}
+</script>
 </body>
 </html>
