@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwN2JmZiIvPjx0ZXh0IHg9IjUwIiB5PSI2MCIgZm9udC1zaXplPSI0MCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5LitPC90ZXh0Pjwvc3ZnPg==">
   <meta name="theme-color" content="#007bff">
-  <title>中英文学习工具</title>
+  <title>涓嫳鏂囧涔犲伐鍏?/title>
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/cloud-sync.js"></script>
@@ -18,113 +18,113 @@
 <body>
   <div class="wrap">
     <div class="panel">
-      <h1>中英文学习工具</h1>
-      <div class="muted">统一输入一次 <code>英文 | 中文</code>，下面两个功能共用同一份内容。</div>
-      <textarea id="inputText" placeholder="请输入内容，例如：
-I think software testing is important. | 我认为软件测试很重要。
-This module supports OBC testing. | 这个模块支持 OBC 测试。
-Please check the connector. | 请检查连接器。"></textarea>
+      <h1>涓嫳鏂囧涔犲伐鍏?/h1>
+      <div class="muted">缁熶竴杈撳叆涓€娆?<code>鑻辨枃 | 涓枃</code>锛屼笅闈袱涓姛鑳藉叡鐢ㄥ悓涓€浠藉唴瀹广€?/div>
+      <textarea id="inputText" placeholder="璇疯緭鍏ュ唴瀹癸紝渚嬪锛?
+I think software testing is important. | 鎴戣涓鸿蒋浠舵祴璇曞緢閲嶈銆?
+This module supports OBC testing. | 杩欎釜妯″潡鏀寔 OBC 娴嬭瘯銆?
+Please check the connector. | 璇锋鏌ヨ繛鎺ュ櫒銆?></textarea>
       <div class="data-grid">
-        <input id="datasetName" type="text" placeholder="题库名称，例如：软件测试英语句库" onchange="saveMetadata()" />
-        <input id="datasetDescription" type="text" placeholder="题库备注 / 共享说明 / 标签" onchange="saveMetadata()" />
+        <input id="datasetName" type="text" placeholder="棰樺簱鍚嶇О锛屼緥濡傦細杞欢娴嬭瘯鑻辫鍙ュ簱" onchange="saveMetadata()" />
+        <input id="datasetDescription" type="text" placeholder="棰樺簱澶囨敞 / 鍏变韩璇存槑 / 鏍囩" onchange="saveMetadata()" />
       </div>
       <div class="toolbar">
-        <button onclick="buildDataset()">生成内容</button>
-        <button class="secondary" onclick="loadSample()">示例内容</button>
-        <button class="green" onclick="copyPairs()">复制全部</button>
-        <button class="green" onclick="exportQuestionBank('txt')">导出题库 TXT</button>
-        <button class="green" onclick="copyShareData()">复制共享 JSON</button>
-        <button class="green" onclick="exportShareData()">导出共享题库 JSON</button>
-        <button class="green" onclick="exportAllData()">导出完整备份 JSON</button>
-        <button class="amber" onclick="openImportFile()">导入题库/备份</button>
-        <button class="blue" onclick="viewLocalRecords()">查看本地记录库</button>
-        <select id="importMode" class="inline-select" title="选择导入时如何处理当前数据">
-          <option value="merge">合并导入</option>
-          <option value="replace">覆盖恢复</option>
+        <button onclick="buildDataset()">鐢熸垚鍐呭</button>
+        <button class="secondary" onclick="loadSample()">绀轰緥鍐呭</button>
+        <button class="green" onclick="copyPairs()">澶嶅埗鍏ㄩ儴</button>
+        <button class="green" onclick="exportQuestionBank('txt')">瀵煎嚭棰樺簱 TXT</button>
+        <button class="green" onclick="copyShareData()">澶嶅埗鍏变韩 JSON</button>
+        <button class="green" onclick="exportShareData()">瀵煎嚭鍏变韩棰樺簱 JSON</button>
+        <button class="green" onclick="exportAllData()">瀵煎嚭瀹屾暣澶囦唤 JSON</button>
+        <button class="amber" onclick="openImportFile()">瀵煎叆棰樺簱/澶囦唤</button>
+        <button class="blue" onclick="viewLocalRecords()">鏌ョ湅鏈湴璁板綍搴?/button>
+        <select id="importMode" class="inline-select" title="閫夋嫨瀵煎叆鏃跺浣曞鐞嗗綋鍓嶆暟鎹?>
+          <option value="merge">鍚堝苟瀵煎叆</option>
+          <option value="replace">瑕嗙洊鎭㈠</option>
         </select>
         <input id="importFile" type="file" accept=".json,.txt,text/plain,application/json" style="display:none" onchange="importFromFile(this)" />
-        <button class="red" onclick="clearAll()">清空</button>
+        <button class="red" onclick="clearAll()">娓呯┖</button>
       </div>
       <div class="chips">
-        <div class="chip">输入格式：英文 | 中文</div>
-        <div class="chip">两个功能共用同一份数据</div>
-        <div class="chip">支持三种练习模式</div>
+        <div class="chip">杈撳叆鏍煎紡锛氳嫳鏂?| 涓枃</div>
+        <div class="chip">涓や釜鍔熻兘鍏辩敤鍚屼竴浠芥暟鎹?/div>
+        <div class="chip">鏀寔涓夌缁冧範妯″紡</div>
       </div>
       <div class="toolbar-tight">
-        <select id="englishVoice" class="inline-select voice-select" title="选择英语口音和发音声线" onchange="changeEnglishVoice(this.value)">
-          <option value="">英语发音：自动选择（推荐）</option>
+        <select id="englishVoice" class="inline-select voice-select" title="閫夋嫨鑻辫鍙ｉ煶鍜屽彂闊冲０绾? onchange="changeEnglishVoice(this.value)">
+          <option value="">鑻辫鍙戦煶锛氳嚜鍔ㄩ€夋嫨锛堟帹鑽愶級</option>
         </select>
-        <button type="button" class="secondary" onclick="previewEnglishVoice()">试听发音</button>
+        <button type="button" class="secondary" onclick="previewEnglishVoice()">璇曞惉鍙戦煶</button>
       </div>
-      <div id="topSummary" class="summary">还没有内容，请先输入 <code>英文 | 中文</code> 并点击“生成内容”。</div>
+      <div id="topSummary" class="summary">杩樻病鏈夊唴瀹癸紝璇峰厛杈撳叆 <code>鑻辨枃 | 涓枃</code> 骞剁偣鍑烩€滅敓鎴愬唴瀹光€濄€?/div>
       <div class="tabs">
-        <button class="tab active" data-view="viewLibrary" onclick="switchView('viewLibrary', this)">句库学习</button>
-        <button class="tab" data-view="viewPractice" onclick="switchView('viewPractice', this)">默写练习</button>
-        <button class="tab" data-view="viewWrong" onclick="switchView('viewWrong', this)">错题复习</button>
-        <button class="tab" data-view="viewData" onclick="switchView('viewData', this)">数据管理</button>
+        <button class="tab active" data-view="viewLibrary" onclick="switchView('viewLibrary', this)">鍙ュ簱瀛︿範</button>
+        <button class="tab" data-view="viewPractice" onclick="switchView('viewPractice', this)">榛樺啓缁冧範</button>
+        <button class="tab" data-view="viewWrong" onclick="switchView('viewWrong', this)">閿欓澶嶄範</button>
+        <button class="tab" data-view="viewData" onclick="switchView('viewData', this)">鏁版嵁绠＄悊</button>
       </div>
     </div>
 
     <div id="viewLibrary" class="view active">
       <div class="panel">
-        <h2>句库学习</h2>
+        <h2>鍙ュ簱瀛︿範</h2>
         <div class="toolbar-tight">
-          <input id="searchText" type="text" placeholder="搜索英文或中文" oninput="renderLibrary()" />
+          <input id="searchText" type="text" placeholder="鎼滅储鑻辨枃鎴栦腑鏂? oninput="renderLibrary()" />
           <select id="libraryMode" class="inline-select" onchange="renderLibrary()">
-            <option value="all">显示双语</option>
-            <option value="en">只看英文</option>
-            <option value="zh">只看中文</option>
+            <option value="all">鏄剧ず鍙岃</option>
+            <option value="en">鍙湅鑻辨枃</option>
+            <option value="zh">鍙湅涓枃</option>
           </select>
         </div>
-        <div id="librarySummary" class="summary">句库为空。</div>
+        <div id="librarySummary" class="summary">鍙ュ簱涓虹┖銆?/div>
         <div id="libraryList" class="grid"></div>
       </div>
     </div>
 
     <div id="viewPractice" class="view">
       <div class="panel">
-        <h2>默写练习</h2>
-        <div class="muted">支持三种模式：听英文默写英文、看中文默写英文、看英文默写中文。</div>
+        <h2>榛樺啓缁冧範</h2>
+        <div class="muted">鏀寔涓夌妯″紡锛氬惉鑻辨枃榛樺啓鑻辨枃銆佺湅涓枃榛樺啓鑻辨枃銆佺湅鑻辨枃榛樺啓涓枃銆?/div>
         <div class="toolbar-tight">
-          <button onclick="startPractice()">开始练习</button>
-          <button class="red" onclick="startWrongPractice()">开始错题复习</button>
-          <button class="secondary" onclick="exitPractice()">退出默写</button>
-          <button class="secondary" onclick="prevQuestion()">上一题</button>
-          <button class="secondary" onclick="nextQuestion()">下一题</button>
-          <button class="green" onclick="repeatAudio()">重听英文</button>
-          <button class="amber" onclick="showHint()">显示提示</button>
+          <button onclick="startPractice()">寮€濮嬬粌涔?/button>
+          <button class="red" onclick="startWrongPractice()">寮€濮嬮敊棰樺涔?/button>
+          <button class="secondary" onclick="exitPractice()">閫€鍑洪粯鍐?/button>
+          <button class="secondary" onclick="prevQuestion()">涓婁竴棰?/button>
+          <button class="secondary" onclick="nextQuestion()">涓嬩竴棰?/button>
+          <button class="green" onclick="repeatAudio()">閲嶅惉鑻辨枃</button>
+          <button class="amber" onclick="showHint()">鏄剧ず鎻愮ず</button>
           <select id="practiceMode" class="inline-select">
-            <option value="listen-en-write-en">听英文默写英文</option>
-            <option value="look-zh-write-en">看中文默写英文</option>
-            <option value="look-en-write-zh">看英文默写中文</option>
+            <option value="listen-en-write-en">鍚嫳鏂囬粯鍐欒嫳鏂?/option>
+            <option value="look-zh-write-en">鐪嬩腑鏂囬粯鍐欒嫳鏂?/option>
+            <option value="look-en-write-zh">鐪嬭嫳鏂囬粯鍐欎腑鏂?/option>
           </select>
-          <label class="chip"><input id="autoSpeak" type="checkbox" checked /> 自动朗读</label>
-          <label class="chip"><input id="shuffleMode" type="checkbox" checked /> 随机顺序</label>
-          <label class="chip"><input id="autoSubmitNext" type="checkbox" checked /> 下一题自动提交</label>
+          <label class="chip"><input id="autoSpeak" type="checkbox" checked /> 鑷姩鏈楄</label>
+          <label class="chip"><input id="shuffleMode" type="checkbox" checked /> 闅忔満椤哄簭</label>
+          <label class="chip"><input id="autoSubmitNext" type="checkbox" checked /> 涓嬩竴棰樿嚜鍔ㄦ彁浜?/label>
         </div>
-        <div id="practiceStatus" class="summary">还没有开始练习。</div>
+        <div id="practiceStatus" class="summary">杩樻病鏈夊紑濮嬬粌涔犮€?/div>
         <div id="practiceArea" class="practice-box">
-          <div class="muted">生成内容后，点击“开始练习”。</div>
+          <div class="muted">鐢熸垚鍐呭鍚庯紝鐐瑰嚮鈥滃紑濮嬬粌涔犫€濄€?/div>
         </div>
       </div>
 
       <div class="panel">
-        <h3>练习记录</h3>
-        <div id="historySummary" class="summary">还没有练习记录。</div>
+        <h3>缁冧範璁板綍</h3>
+        <div id="historySummary" class="summary">杩樻病鏈夌粌涔犺褰曘€?/div>
         <div class="toolbar-tight">
           <select id="historyFilter" class="inline-select" onchange="renderHistory()">
-            <option value="all">全部记录</option>
-            <option value="wrong">只看不通过</option>
-            <option value="correct">只看通过</option>
+            <option value="all">鍏ㄩ儴璁板綍</option>
+            <option value="wrong">鍙湅涓嶉€氳繃</option>
+            <option value="correct">鍙湅閫氳繃</option>
           </select>
-          <button class="green" onclick="exportSessionHistory('json')">导出本轮 JSON</button>
-          <button class="green" onclick="exportSessionHistory('txt')">导出本轮 TXT</button>
-          <button class="green" onclick="exportHistory('json')">导出全部 JSON</button>
-          <button class="green" onclick="exportHistory('txt')">导出全部 TXT</button>
-          <button class="red" onclick="clearHistory()">清空记录</button>
-        <button class="amber" onclick="saveCurrentToLocal('historySession')">保存本轮到本地记录库</button>
-        <button class="amber" onclick="saveCurrentToLocal('historyAll')">保存全部到本地记录库</button>
-        <button class="blue" onclick="viewLocalRecords()">查看本地记录库</button>
+          <button class="green" onclick="exportSessionHistory('json')">瀵煎嚭鏈疆 JSON</button>
+          <button class="green" onclick="exportSessionHistory('txt')">瀵煎嚭鏈疆 TXT</button>
+          <button class="green" onclick="exportHistory('json')">瀵煎嚭鍏ㄩ儴 JSON</button>
+          <button class="green" onclick="exportHistory('txt')">瀵煎嚭鍏ㄩ儴 TXT</button>
+          <button class="red" onclick="clearHistory()">娓呯┖璁板綍</button>
+        <button class="amber" onclick="saveCurrentToLocal('historySession')">淇濆瓨鏈疆鍒版湰鍦拌褰曞簱</button>
+        <button class="amber" onclick="saveCurrentToLocal('historyAll')">淇濆瓨鍏ㄩ儴鍒版湰鍦拌褰曞簱</button>
+        <button class="blue" onclick="viewLocalRecords()">鏌ョ湅鏈湴璁板綍搴?/button>
         </div>
         <div id="historyList" class="history-list"></div>
       </div>
@@ -132,40 +132,40 @@ Please check the connector. | 请检查连接器。"></textarea>
 
     <div id="viewWrong" class="view">
       <div class="panel">
-        <h2>错题复习</h2>
-        <div class="muted">按题目和默写类型管理当前错题；复习时会优先使用该题最近一次做错的默写类型。</div>
-        <div id="wrongSummary" class="summary">还没有错题。</div>
+        <h2>閿欓澶嶄範</h2>
+        <div class="muted">鎸夐鐩拰榛樺啓绫诲瀷绠＄悊褰撳墠閿欓锛涘涔犳椂浼氫紭鍏堜娇鐢ㄨ棰樻渶杩戜竴娆″仛閿欑殑榛樺啓绫诲瀷銆?/div>
+        <div id="wrongSummary" class="summary">杩樻病鏈夐敊棰樸€?/div>
         <div class="toolbar-tight">
-          <input id="wrongSearchText" type="text" placeholder="搜索错题英文或中文" oninput="renderWrong()" />
+          <input id="wrongSearchText" type="text" placeholder="鎼滅储閿欓鑻辨枃鎴栦腑鏂? oninput="renderWrong()" />
           <select id="wrongModeFilter" class="inline-select" onchange="renderWrong()">
-            <option value="all">全部默写类型</option>
-            <option value="listen-en-write-en">听英文默写英文</option>
-            <option value="look-zh-write-en">看中文默写英文</option>
-            <option value="look-en-write-zh">看英文默写中文</option>
+            <option value="all">鍏ㄩ儴榛樺啓绫诲瀷</option>
+            <option value="listen-en-write-en">鍚嫳鏂囬粯鍐欒嫳鏂?/option>
+            <option value="look-zh-write-en">鐪嬩腑鏂囬粯鍐欒嫳鏂?/option>
+            <option value="look-en-write-zh">鐪嬭嫳鏂囬粯鍐欎腑鏂?/option>
           </select>
           <select id="wrongRoundFilter" class="inline-select" onchange="renderWrong()">
-            <option value="current">当前未解决错题</option>
-            <option value="all">全部历史错题</option>
+            <option value="current">褰撳墠鏈В鍐抽敊棰?/option>
+            <option value="all">鍏ㄩ儴鍘嗗彶閿欓</option>
           </select>
           <select id="wrongQuestionFilter" class="inline-select" onchange="renderWrong()">
-            <option value="all">全部题目</option>
+            <option value="all">鍏ㄩ儴棰樼洰</option>
           </select>
-          <label>从 <input id="wrongDateFrom" type="date" onchange="renderWrong()" /></label>
-          <label>到 <input id="wrongDateTo" type="date" onchange="renderWrong()" /></label>
+          <label>浠?<input id="wrongDateFrom" type="date" onchange="renderWrong()" /></label>
+          <label>鍒?<input id="wrongDateTo" type="date" onchange="renderWrong()" /></label>
         </div>
         <div class="toolbar-tight">
-          <button class="secondary" onclick="selectAllVisibleWrong()">全选当前筛选</button>
-          <button class="secondary" onclick="clearWrongSelection()">取消全选</button>
-          <button id="wrongSelectedViewButton" class="secondary" onclick="toggleSelectedWrongView()">复习已选</button>
-          <button class="red" onclick="startWrongPractice(true)">默写已选</button>
-          <button onclick="startWrongPractice(false)">默写当前筛选</button>
-          <button class="green" onclick="exportWrongSession('json')">导出本轮错题 JSON</button>
-          <button class="green" onclick="exportWrongSession('txt')">导出本轮错题 TXT</button>
-          <button class="green" onclick="exportWrong('json')">导出全部错题 JSON</button>
-          <button class="green" onclick="exportWrong('txt')">导出全部错题 TXT</button>
-          <button class="amber" onclick="saveCurrentToLocal('wrongSession')">保存本轮错题到本地</button>
-          <button class="amber" onclick="saveCurrentToLocal('wrongAll')">保存全部错题到本地</button>
-          <button class="blue" onclick="viewLocalRecords()">查看本地记录库</button>
+          <button class="secondary" onclick="selectAllVisibleWrong()">鍏ㄩ€夊綋鍓嶇瓫閫?/button>
+          <button class="secondary" onclick="clearWrongSelection()">鍙栨秷鍏ㄩ€?/button>
+          <button id="wrongSelectedViewButton" class="secondary" onclick="toggleSelectedWrongView()">澶嶄範宸查€?/button>
+          <button class="red" onclick="startWrongPractice(true)">榛樺啓宸查€?/button>
+          <button onclick="startWrongPractice(false)">榛樺啓褰撳墠绛涢€?/button>
+          <button class="green" onclick="exportWrongSession('json')">瀵煎嚭鏈疆閿欓 JSON</button>
+          <button class="green" onclick="exportWrongSession('txt')">瀵煎嚭鏈疆閿欓 TXT</button>
+          <button class="green" onclick="exportWrong('json')">瀵煎嚭鍏ㄩ儴閿欓 JSON</button>
+          <button class="green" onclick="exportWrong('txt')">瀵煎嚭鍏ㄩ儴閿欓 TXT</button>
+          <button class="amber" onclick="saveCurrentToLocal('wrongSession')">淇濆瓨鏈疆閿欓鍒版湰鍦?/button>
+          <button class="amber" onclick="saveCurrentToLocal('wrongAll')">淇濆瓨鍏ㄩ儴閿欓鍒版湰鍦?/button>
+          <button class="blue" onclick="viewLocalRecords()">鏌ョ湅鏈湴璁板綍搴?/button>
         </div>
         <div id="wrongList" class="history-list"></div>
       </div>
@@ -173,65 +173,65 @@ Please check the connector. | 请检查连接器。"></textarea>
 
     <div id="viewData" class="view">
       <div class="panel">
-        <h2>数据管理与共享</h2>
-        <div class="muted">共享给别人时使用“共享题库 JSON”，只包含题库，不包含你的个人答题记录。自己换设备或备份时使用“完整备份 JSON”。</div>
-        <div id="dataSummary" class="summary">暂无数据。</div>
+        <h2>鏁版嵁绠＄悊涓庡叡浜?/h2>
+        <div class="muted">鍏变韩缁欏埆浜烘椂浣跨敤鈥滃叡浜搴?JSON鈥濓紝鍙寘鍚搴擄紝涓嶅寘鍚綘鐨勪釜浜虹瓟棰樿褰曘€傝嚜宸辨崲璁惧鎴栧浠芥椂浣跨敤鈥滃畬鏁村浠?JSON鈥濄€?/div>
+        <div id="dataSummary" class="summary">鏆傛棤鏁版嵁銆?/div>
         <div class="toolbar-tight">
-          <button class="green" onclick="exportQuestionBank('txt')">导出题库 TXT</button>
-          <button class="green" onclick="copyShareData()">复制共享 JSON</button>
-          <button class="green" onclick="exportShareData()">导出共享题库 JSON</button>
-          <button class="green" onclick="exportAllData()">导出完整备份 JSON</button>
-          <button class="amber" onclick="openImportFile()">选择文件导入</button>
+          <button class="green" onclick="exportQuestionBank('txt')">瀵煎嚭棰樺簱 TXT</button>
+          <button class="green" onclick="copyShareData()">澶嶅埗鍏变韩 JSON</button>
+          <button class="green" onclick="exportShareData()">瀵煎嚭鍏变韩棰樺簱 JSON</button>
+          <button class="green" onclick="exportAllData()">瀵煎嚭瀹屾暣澶囦唤 JSON</button>
+          <button class="amber" onclick="openImportFile()">閫夋嫨鏂囦欢瀵煎叆</button>
           <select id="dataImportMode" class="inline-select" onchange="syncImportMode(this.value); renderImportPreview()">
-            <option value="merge">合并导入</option>
-            <option value="replace">覆盖恢复</option>
+            <option value="merge">鍚堝苟瀵煎叆</option>
+            <option value="replace">瑕嗙洊鎭㈠</option>
           </select>
         </div>
         <div id="importPreview" class="import-preview" style="display:none;"></div>
         <div class="toolbar-tight" id="importActions" style="display:none;">
-          <button class="green" onclick="confirmPendingImport()">确认导入</button>
-          <button class="secondary" onclick="cancelPendingImport()">取消</button>
+          <button class="green" onclick="confirmPendingImport()">纭瀵煎叆</button>
+          <button class="secondary" onclick="cancelPendingImport()">鍙栨秷</button>
         </div>
       </div>
       
       <div class="panel">
-        <h2>💾 本地存储状态</h2>
-        <div class="muted">由于数据保存在设备本地，浏览器通常有约 5MB 的存储上限。请留意以下估算使用量。</div>
-        <div id="storageIndicator" style="margin-top:10px; font-weight:bold; font-size:16px;">计算中...</div>
+        <h2>馃捑 鏈湴瀛樺偍鐘舵€?/h2>
+        <div class="muted">鐢变簬鏁版嵁淇濆瓨鍦ㄨ澶囨湰鍦帮紝娴忚鍣ㄩ€氬父鏈夌害 5MB 鐨勫瓨鍌ㄤ笂闄愩€傝鐣欐剰浠ヤ笅浼扮畻浣跨敤閲忋€?/div>
+        <div id="storageIndicator" style="margin-top:10px; font-weight:bold; font-size:16px;">璁＄畻涓?..</div>
         <div style="width:100%; background:#e2e8f0; border-radius:10px; height:8px; margin-top:8px; overflow:hidden;">
             <div id="storageBar" style="width:0%; height:100%; background:#3b82f6; transition:width 0.3s;"></div>
         </div>
       </div>
 
       <div class="panel">
-        <h2>电脑 / 手机自动同步</h2>
-        <div class="muted">配置 Supabase 后，登录同一个账号即可同步题库、默写记录、错题和默写类型。不配置时仍使用本地保存。</div>
-        <div id="cloudStatus" class="cloud-status">尚未配置云同步。</div>
+        <h2>鐢佃剳 / 鎵嬫満鑷姩鍚屾</h2>
+        <div class="muted">閰嶇疆 Supabase 鍚庯紝鐧诲綍鍚屼竴涓处鍙峰嵆鍙悓姝ラ搴撱€侀粯鍐欒褰曘€侀敊棰樺拰榛樺啓绫诲瀷銆備笉閰嶇疆鏃朵粛浣跨敤鏈湴淇濆瓨銆?/div>
+        <div id="cloudStatus" class="cloud-status">灏氭湭閰嶇疆浜戝悓姝ャ€?/div>
         <div class="data-grid">
-          <input id="cloudUrl" type="url" placeholder="Supabase Project URL，例如 https://xxx.supabase.co" />
+          <input id="cloudUrl" type="url" placeholder="Supabase Project URL锛屼緥濡?https://xxx.supabase.co" />
           <input id="cloudAnonKey" type="text" placeholder="Supabase anon public key" />
         </div>
         <div class="toolbar-tight">
-          <button class="amber" onclick="saveCloudConfig()">保存云配置</button>
-          <button class="secondary" onclick="syncCloudNow()">立即同步</button>
+          <button class="amber" onclick="saveCloudConfig()">淇濆瓨浜戦厤缃?/button>
+          <button class="secondary" onclick="syncCloudNow()">绔嬪嵆鍚屾</button>
         </div>
         <div class="data-grid">
-          <input id="cloudEmail" type="email" placeholder="同步账号邮箱" />
-          <input id="cloudPassword" type="password" placeholder="同步账号密码" />
+          <input id="cloudEmail" type="email" placeholder="鍚屾璐﹀彿閭" />
+          <input id="cloudPassword" type="password" placeholder="鍚屾璐﹀彿瀵嗙爜" />
         </div>
-        <label><input id="rememberCloudCredentials" type="checkbox" onchange="saveCloudCredentials()" /> 记住同步账号和密码（仅保存在当前浏览器）</label>
+        <label><input id="rememberCloudCredentials" type="checkbox" onchange="saveCloudCredentials()" /> 璁颁綇鍚屾璐﹀彿鍜屽瘑鐮侊紙浠呬繚瀛樺湪褰撳墠娴忚鍣級</label>
         <div class="toolbar-tight">
-          <button onclick="cloudSignUp()">注册同步账号</button>
-          <button class="green" onclick="cloudSignIn()">登录同步账号</button>
-          <button class="secondary" onclick="cloudSignOut()">退出同步账号</button>
+          <button onclick="cloudSignUp()">娉ㄥ唽鍚屾璐﹀彿</button>
+          <button class="green" onclick="cloudSignIn()">鐧诲綍鍚屾璐﹀彿</button>
+          <button class="secondary" onclick="cloudSignOut()">閫€鍑哄悓姝ヨ处鍙?/button>
         </div>
-        <div class="muted">首次使用前，请在 Supabase 执行项目中的 `supabase-sync.sql`，并在 Authentication 中启用 Email 登录。</div>
+        <div class="muted">棣栨浣跨敤鍓嶏紝璇峰湪 Supabase 鎵ц椤圭洰涓殑 `supabase-sync.sql`锛屽苟鍦?Authentication 涓惎鐢?Email 鐧诲綍銆?/div>
       </div>
       <div class="panel">
-        <h2>回收箱</h2>
-        <div id="trashSummary" class="summary">回收箱为空。</div>
+        <h2>鍥炴敹绠?/h2>
+        <div id="trashSummary" class="summary">鍥炴敹绠变负绌恒€?/div>
         <div class="toolbar-tight">
-          <button class="red" onclick="emptyTrash()">清空回收箱</button>
+          <button class="red" onclick="emptyTrash()">娓呯┖鍥炴敹绠?/button>
         </div>
         <div id="trashList" class="history-list"></div>
       </div>
@@ -240,12 +240,12 @@ Please check the connector. | 请检查连接器。"></textarea>
 
   <div id="exitPracticeDialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitPracticeTitle">
     <div class="dialog-box">
-      <h3 id="exitPracticeTitle">退出默写</h3>
-      <div class="muted">本轮已提交的答案可以保存，也可以放弃。未点击“提交答案”的输入内容不会计入答题记录。</div>
+      <h3 id="exitPracticeTitle">閫€鍑洪粯鍐?/h3>
+      <div class="muted">鏈疆宸叉彁浜ょ殑绛旀鍙互淇濆瓨锛屼篃鍙互鏀惧純銆傛湭鐐瑰嚮鈥滄彁浜ょ瓟妗堚€濈殑杈撳叆鍐呭涓嶄細璁″叆绛旈璁板綍銆?/div>
       <div class="toolbar">
-        <button class="green" onclick="finishExitPractice(true)">保存本轮并退出</button>
-        <button class="red" onclick="finishExitPractice(false)">不保存本轮并退出</button>
-        <button class="secondary" onclick="cancelExitPractice()">继续默写</button>
+        <button class="green" onclick="finishExitPractice(true)">淇濆瓨鏈疆骞堕€€鍑?/button>
+        <button class="red" onclick="finishExitPractice(false)">涓嶄繚瀛樻湰杞苟閫€鍑?/button>
+        <button class="secondary" onclick="cancelExitPractice()">缁х画榛樺啓</button>
       </div>
     </div>
   </div>
@@ -262,10 +262,10 @@ if ('serviceWorker' in navigator) {
 <!-- Local Records Modal -->
 <div id="localRecordsModal" class="dialog-box" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:9999; max-width:90%; width:700px; max-height:85vh; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <h2 style="margin:0;">本地记录库 (错题/做题记录)</h2>
-    <button class="secondary small" onclick="document.getElementById('localRecordsModal').style.display='none'; document.getElementById('localRecordsBackdrop').style.display='none';">关闭</button>
+    <h2 style="margin:0;">鏈湴璁板綍搴?(閿欓/鍋氶璁板綍)</h2>
+    <button class="secondary small" onclick="document.getElementById('localRecordsModal').style.display='none'; document.getElementById('localRecordsBackdrop').style.display='none';">鍏抽棴</button>
   </div>
-  <div class="muted">主动保存到本地设备的各个做题轮次或错题集，可随时在此管理、删除或重新提取导入复习。</div>
+  <div class="muted">涓诲姩淇濆瓨鍒版湰鍦拌澶囩殑鍚勪釜鍋氶杞鎴栭敊棰橀泦锛屽彲闅忔椂鍦ㄦ绠＄悊銆佸垹闄ゆ垨閲嶆柊鎻愬彇瀵煎叆澶嶄範銆?/div>
   <div id="localRecordsList" style="margin-top:15px; border-top:1px solid #eee; padding-top:15px;"></div>
 </div>
 <div id="localRecordsBackdrop" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9998;" onclick="document.getElementById('localRecordsModal').style.display='none'; this.style.display='none';"></div>
@@ -279,28 +279,28 @@ function setLocalRecordsStore(store) {
 }
 function saveCurrentToLocal(actionType) {
     var data = null;
-    var name = (datasetMeta.name || "未命名题库");
+    var name = (datasetMeta.name || "鏈懡鍚嶉搴?);
     var label = "";
     
     if (actionType === 'wrongSession') {
         var wrong = getSessionWrongRecords();
-        if (!wrong.length) return alert("本轮没有错题可保存。");
+        if (!wrong.length) return alert("鏈疆娌℃湁閿欓鍙繚瀛樸€?);
         data = { schema: DATA_SCHEMA, version: 2, type: "session-wrong", meta: datasetMeta, results: wrong };
-        label = "本轮错题 (" + wrong.length + "条)";
+        label = "鏈疆閿欓 (" + wrong.length + "鏉?";
     } else if (actionType === 'wrongAll') {
         var wrong = getWrongRecords();
-        if (!wrong.length) return alert("当前没有错题可保存。");
+        if (!wrong.length) return alert("褰撳墠娌℃湁閿欓鍙繚瀛樸€?);
         data = { schema: DATA_SCHEMA, version: 2, type: "wrong", meta: datasetMeta, results: wrong };
-        label = "全部错题 (" + wrong.length + "条)";
+        label = "鍏ㄩ儴閿欓 (" + wrong.length + "鏉?";
     } else if (actionType === 'historySession') {
         var records = getSessionResults();
-        if (!records.length) return alert("当前没有可保存的本轮记录。请先提交答案或退出时选择保存本轮。");
+        if (!records.length) return alert("褰撳墠娌℃湁鍙繚瀛樼殑鏈疆璁板綍銆傝鍏堟彁浜ょ瓟妗堟垨閫€鍑烘椂閫夋嫨淇濆瓨鏈疆銆?);
         data = { schema: DATA_SCHEMA, version: 2, type: "session-history", sessionId: getExportSessionId(), meta: datasetMeta, results: records };
-        label = "本轮练习记录 (" + records.length + "条)";
+        label = "鏈疆缁冧範璁板綍 (" + records.length + "鏉?";
     } else if (actionType === 'historyAll') {
-        if (!practice.results.length) return alert("当前没有记录可保存。");
+        if (!practice.results.length) return alert("褰撳墠娌℃湁璁板綍鍙繚瀛樸€?);
         data = { schema: DATA_SCHEMA, version: 2, type: "history", meta: datasetMeta, results: practice.results };
-        label = "全部历史记录 (" + practice.results.length + "条)";
+        label = "鍏ㄩ儴鍘嗗彶璁板綍 (" + practice.results.length + "鏉?";
     }
 
     if (data) {
@@ -315,7 +315,7 @@ function saveCurrentToLocal(actionType) {
             data: data
         });
         setLocalRecordsStore(store);
-        alert(label + " 已成功保存到本地记录库！\n您可以随时在“查看本地记录库”中将其提取为错题进行复习。");
+        alert(label + " 宸叉垚鍔熶繚瀛樺埌鏈湴璁板綍搴擄紒\n鎮ㄥ彲浠ラ殢鏃跺湪鈥滄煡鐪嬫湰鍦拌褰曞簱鈥濅腑灏嗗叾鎻愬彇涓洪敊棰樿繘琛屽涔犮€?);
     }
 }
 
@@ -326,18 +326,18 @@ function viewLocalRecords() {
     var store = getLocalRecordsStore();
     
     if (store.length === 0) {
-        list.innerHTML = '<div class="empty-state">暂无保存的本地记录。</div>';
+        list.innerHTML = '<div class="empty-state">鏆傛棤淇濆瓨鐨勬湰鍦拌褰曘€?/div>';
     } else {
         list.innerHTML = store.map(function(item) {
             return '<div class="history-item">' +
                 '<div style="display:flex; justify-content:space-between; align-items:flex-start;">' +
                     '<div>' +
                         '<strong style="font-size:16px;">' + escapeHtml(item.name) + '</strong> <span class="chip" style="margin-left:8px; vertical-align:middle;">' + escapeHtml(item.label) + '</span><br>' +
-                        '<div class="muted" style="margin-top:5px; font-size:13px;">保存时间: ' + item.time + '</div>' +
+                        '<div class="muted" style="margin-top:5px; font-size:13px;">淇濆瓨鏃堕棿: ' + item.time + '</div>' +
                     '</div>' +
                     '<div class="toolbar-tight" style="margin:0;">' +
-                        '<button class="green small" style="margin-top:0;" onclick="importLocalRecord(' + item.id + ')">复习 / 导入错题</button>' +
-                        '<button class="red small" style="margin-top:0;" onclick="deleteLocalRecord(' + item.id + ')">删除记录</button>' +
+                        '<button class="green small" style="margin-top:0;" onclick="importLocalRecord(' + item.id + ')">澶嶄範 / 瀵煎叆閿欓</button>' +
+                        '<button class="red small" style="margin-top:0;" onclick="deleteLocalRecord(' + item.id + ')">鍒犻櫎璁板綍</button>' +
                     '</div>' +
                 '</div>' +
             '</div>';
@@ -349,7 +349,7 @@ function viewLocalRecords() {
 }
 
 function importLocalRecord(id) {
-    if (!confirm('确定将这组记录导入当前环境吗？\n如果是错题记录，它将作为一组新错题进入您的复习列表。')) return;
+    if (!confirm('纭畾灏嗚繖缁勮褰曞鍏ュ綋鍓嶇幆澧冨悧锛焅n濡傛灉鏄敊棰樿褰曪紝瀹冨皢浣滀负涓€缁勬柊閿欓杩涘叆鎮ㄧ殑澶嶄範鍒楄〃銆?)) return;
     var store = getLocalRecordsStore();
     var record = store.find(function(r) { return r.id === id; });
     if (record) {
@@ -357,15 +357,15 @@ function importLocalRecord(id) {
         document.getElementById('localRecordsBackdrop').style.display='none';
         
         try {
-            prepareImport(JSON.stringify(record.data), "从本地记录库-" + record.label);
+            prepareImport(JSON.stringify(record.data), "浠庢湰鍦拌褰曞簱-" + record.label);
         } catch(e) {
-            alert("导入失败: " + e.message);
+            alert("瀵煎叆澶辫触: " + e.message);
         }
     }
 }
 
 function deleteLocalRecord(id) {
-    if (!confirm('确定要彻底删除这条本地记录吗？\n注意：此操作不可恢复。')) return;
+    if (!confirm('纭畾瑕佸交搴曞垹闄よ繖鏉℃湰鍦拌褰曞悧锛焅n娉ㄦ剰锛氭鎿嶄綔涓嶅彲鎭㈠銆?)) return;
     var store = getLocalRecordsStore();
     store = store.filter(function(r) { return r.id !== id; });
     setLocalRecordsStore(store);
@@ -418,6 +418,78 @@ window.alert = function(msg) {
 };
 </script>
 
+
+<a id="home-fab" href="index.html" style="position: fixed; bottom: 40px; right: 20px; background: #2563eb; color: white; padding: 12px 18px; border-radius: 50px; text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.25); z-index: 99999; font-weight: bold; display: flex; align-items: center; gap: 6px; font-size: 15px; user-select: none;">🏠 返回首页</a>
+
+<!-- Dictionary & Dark Mode Global Script -->
+<div id="dict-popup">
+    <div class="word" id="dict-word"></div>
+    <div class="phonetic" id="dict-phonetic"></div>
+    <div class="meaning" id="dict-meaning">正在查询...</div>
+    <button class="green small" style="margin-top:10px; width:100%; padding:8px;" onclick="saveToVocab()">+ 加入生词本</button>
+</div>
+<script>
+function applyDarkMode() { if(localStorage.getItem('dark-mode') === 'true') document.body.classList.add('dark-theme'); else document.body.classList.remove('dark-theme'); }
+applyDarkMode();
+
+let currentDictWord = '';
+let currentDictData = null;
+document.addEventListener('selectionchange', () => {
+    setTimeout(() => {
+        const sel = window.getSelection();
+        const text = sel.toString().trim();
+        const popup = document.getElementById('dict-popup');
+        if(text && /^[A-Za-z]+$/.test(text) && text.length <= 20) {
+            const rect = sel.getRangeAt(0).getBoundingClientRect();
+            popup.style.display = 'block';
+            popup.style.left = Math.max(10, rect.left + window.scrollX) + 'px';
+            popup.style.top = (rect.bottom + window.scrollY + 10) + 'px';
+            
+            if(currentDictWord !== text.toLowerCase()) {
+                currentDictWord = text.toLowerCase();
+                document.getElementById('dict-word').innerText = currentDictWord;
+                document.getElementById('dict-phonetic').innerText = '';
+                document.getElementById('dict-meaning').innerText = '正在查询...';
+                
+                fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + currentDictWord)
+                .then(r => r.json()).then(data => {
+                    if(data && data[0]) {
+                        currentDictData = data[0];
+                        document.getElementById('dict-phonetic').innerText = data[0].phonetic || '';
+                        let meanings = data[0].meanings.map(m => m.definitions[0].definition).slice(0,2).join('；');
+                        document.getElementById('dict-meaning').innerText = meanings;
+                    } else {
+                        document.getElementById('dict-meaning').innerText = '未找到释义';
+                    }
+                }).catch(() => { document.getElementById('dict-meaning').innerText = '网络异常'; });
+            }
+        }
+    }, 150);
+});
+document.addEventListener('mousedown', (e) => {
+    const popup = document.getElementById('dict-popup');
+    if(popup.style.display === 'block' && !popup.contains(e.target)) {
+        popup.style.display = 'none';
+    }
+});
+function saveToVocab() {
+    let vocab = JSON.parse(localStorage.getItem('english8-vocab') || '[]');
+    if(!vocab.find(v => v.word === currentDictWord)) {
+        vocab.push({
+            word: currentDictWord,
+            phonetic: document.getElementById('dict-phonetic').innerText,
+            meaning: document.getElementById('dict-meaning').innerText,
+            time: new Date().getTime()
+        });
+        localStorage.setItem('english8-vocab', JSON.stringify(vocab));
+        alert('已加入生词本');
+    } else {
+        alert('该单词已在生词本中');
+    }
+    document.getElementById('dict-popup').style.display = 'none';
+}
+</script>
 </body>
 
 </html>
+

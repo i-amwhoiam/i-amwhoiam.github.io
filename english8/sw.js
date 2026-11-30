@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eng-learn-cache-v3'; // Updated cache version
+const CACHE_NAME = 'eng-learn-cache-v5'; // Updated cache version
 const urlsToCache = [
   './',
   './index.html',

@@ -1,4 +1,4 @@
-    :root {
+﻿    :root {
       --bg: #f3f6fb;
       --card: #ffffff;
       --text: #1f2937;
@@ -180,7 +180,7 @@
     }
     .data-grid {
       display: grid;
-      grid-template-columns: minmax(180px, 1fr) minmax(260px, 2fr);
+      grid-template-columns: minmax(180px, 1fr) minmax(200px, 2fr);
       gap: 10px;
       margin-top: 12px;
     }
@@ -305,3 +305,38 @@
         border-color: var(--line);
       }
     }
+
+@media (max-width: 600px) {
+  .data-grid { grid-template-columns: 1fr; }
+  #localRecordsModal { width: 95% !important; padding: 10px; }
+}
+
+
+  * { -webkit-tap-highlight-color: transparent; }
+  input, textarea, select { font-size: 16px; } /* 防止移动端输入框焦点自动缩放 */
+
+
+/* Dark Mode Global */
+body.dark-theme {
+  --bg: #0f172a !important;
+  --card: #1e293b !important;
+  --text: #f8fafc !important;
+  --muted: #94a3b8 !important;
+  --line: #334155 !important;
+  --primary: #3b82f6 !important;
+  background: var(--bg) !important; color: var(--text) !important;
+}
+body.dark-theme textarea, body.dark-theme input, body.dark-theme select { background: #0f172a !important; color: #f8fafc !important; border-color: var(--line) !important; }
+body.dark-theme .panel, body.dark-theme .card, body.dark-theme .history-item { background: #1e293b !important; border-color: var(--line) !important; }
+body.dark-theme .summary, body.dark-theme .practice-box { background: #1e293b !important; color: #cbd5e1 !important; border-color: var(--line) !important; }
+body.dark-theme .tab { background: #1e293b !important; color: #94a3b8 !important; border-color: var(--line) !important; }
+body.dark-theme .tab.active { background: var(--primary) !important; color: #fff !important; }
+
+/* Dict Popup */
+#dict-popup {
+  position: absolute; display: none; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15); border-radius: 12px; padding: 12px; z-index: 100000;
+  max-width: 250px; font-size: 14px; color: var(--text);
+}
+#dict-popup .word { font-weight: bold; font-size: 16px; margin-bottom: 4px; color: var(--primary); }
+#dict-popup .phonetic { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
