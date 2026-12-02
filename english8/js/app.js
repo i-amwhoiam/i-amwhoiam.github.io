@@ -3935,8 +3935,6 @@
 
     window.applyCloudState = applyCloudState;
 
-    initialize();
-
 
 // --- PAGINATION PATCH FOR MOBILE PERFORMANCE ---
 var pageState = { library: 1, history: 1, wrong: 1, trash: 1 };
@@ -4114,3 +4112,5 @@ function renderWrong() {
   }
   list.innerHTML = html;
 }
+
+initialize();
