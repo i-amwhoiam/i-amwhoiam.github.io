@@ -4113,4 +4113,22 @@ function renderWrong() {
   list.innerHTML = html;
 }
 
+
+var wakeLockObj = null;
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLockObj = await navigator.wakeLock.request('screen');
+    }
+  } catch (err) {
+    console.warn('Wake Lock error:', err);
+  }
+}
+function releaseWakeLock() {
+  if (wakeLockObj !== null) {
+    wakeLockObj.release();
+    wakeLockObj = null;
+  }
+}
+
 initialize();
